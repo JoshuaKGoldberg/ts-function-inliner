@@ -1,5 +1,5 @@
 /* eslint vitest/expect-expect: ["error", { "assertFunctionNames": ["expectResultTo*"] }] */
-import { format } from "@prettier/sync";
+import prettier from "@prettier/sync";
 import ts from "typescript";
 import { describe, expect, test } from "vitest";
 
@@ -51,7 +51,7 @@ const getResult = (before: string) => {
 };
 
 const normalizeFile = (text: string) =>
-	format(text, { parser: "babel" }).replace(/\n+/g, "\n");
+	prettier.format(text, { parser: "babel" }).replace(/\n+/g, "\n");
 
 function expectResultToBe(actual: string, expected: string) {
 	expect(normalizeFile(actual)).toBe(
